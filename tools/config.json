@@ -32,5 +32,8 @@
   },
   "final_months": [
     "10월"
+  ],
+  "only_branches": [
+    "부전스튜디오"
   ]
 }

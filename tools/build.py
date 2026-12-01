@@ -66,6 +66,9 @@ def make_month(xlsx, basis, salt):
 
     c_mgr, c_br, c_code, c_name = col('담당매니저명'), col('지사명'), col('설계사 코드'), col('설계사명')
     data = [r for r in rows[1:] if r and r[c_code] not in (None, '')]
+    only = cfg.get('only_branches')
+    if only:  # 지정한 지사(이름에 포함된 글자)만 남긴다. 순위도 이 사람들끼리만 계산된다.
+        data = [r for r in data if any(k in str(r[c_br]) for k in only)]
     perf_idx = [i for i, h in enumerate(header) if h.endswith('실적')]
     fixed = {c_mgr, c_br, c_code, c_name}
     # 고정 컬럼과 '…실적' 컬럼을 뺀 나머지 이름 있는 컬럼은 모두 시책 카드로 본다 (…시책금, …합계 등)
