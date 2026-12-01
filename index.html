@@ -106,14 +106,14 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-
 .rank li .rv{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rank li .rk{min-width:56px;height:26px;padding:0 8px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--brand-ink)}
 @media (min-width:340px){
-  .toprow.two{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:stretch;gap:10px}
-  .toprow.two .sum{padding:14px;justify-content:center;gap:10px}
+  .toprow.two{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:10px}
+  .toprow.two .sum{padding:14px;gap:10px}
   .toprow.two .sum .row{flex-direction:column;align-items:flex-start;gap:2px}
   .toprow.two .sum .big{font-size:19px;white-space:nowrap}
   .toprow.two .sum .small{font-size:14px;white-space:nowrap}
-  .toprow.two .rank{padding:12px 10px}
-  .toprow.two .rank ol{grid-template-columns:1fr;gap:6px}
-  .toprow.two .rank li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k n" "k v";column-gap:6px;row-gap:0;align-items:center;text-align:left;padding:6px;font-size:14px}
+  .toprow.two .rank{padding:10px;gap:6px}
+  .toprow.two .rank ol{grid-template-columns:1fr;gap:5px}
+  .toprow.two .rank li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k n" "k v";column-gap:6px;row-gap:0;align-items:center;text-align:left;padding:4px 6px;font-size:14px}
   .toprow.two .rank li .rk{grid-area:k;min-width:0;height:24px;padding:0 6px;font-size:11.5px}
   .toprow.two .rank li .rn{grid-area:n}
   .toprow.two .rank li .rv{grid-area:v;font-size:11.5px}
