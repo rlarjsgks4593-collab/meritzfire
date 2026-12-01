@@ -191,6 +191,12 @@ def build_site():
     out = os.path.join(OUT, 'index.html')
     open(out, 'w', encoding='utf-8').write(html)
     print(f'출력: {out} ({os.path.getsize(out) / 1024:.0f} KB) · 월 {[t["l"] + ("(집계 전)" if t.get("pending") else "") for t in tabs]}')
+    # 이미지 등 정적 파일(assets/)은 페이지 옆에 그대로 복사
+    import shutil
+    adir = os.path.join(HERE, 'assets')
+    if os.path.isdir(adir):
+        for f in os.listdir(adir):
+            shutil.copy(os.path.join(adir, f), os.path.join(OUT, f))
     for folder in cfg.get('legacy_redirects', []):
         d = os.path.join(OUT, folder)
         os.makedirs(d, exist_ok=True)
