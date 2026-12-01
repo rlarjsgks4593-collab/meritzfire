@@ -96,28 +96,14 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-
 .msg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--muted);margin:0}
 .final{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-size:12px;font-weight:700;vertical-align:1px}
 .card.promo{border:2px solid var(--gold)}
-.toprow{display:flex;flex-direction:column;gap:14px}
 .rank{display:flex;flex-direction:column;padding:14px 16px;gap:10px}
 .rank .rh{display:flex;align-items:baseline;gap:8px}
-.rank h2{font-size:15px;margin:0;word-break:keep-all}
+.rank h2{font-size:16px;margin:0;word-break:keep-all}
 .rank ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rank li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:var(--bg);font-size:16px;font-weight:700;text-align:center;min-width:0}
 .rank li .rn{max-width:100%;overflow-wrap:anywhere;word-break:keep-all;line-height:1.25}
 .rank li .rv{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rank li .rk{min-width:56px;height:26px;padding:0 8px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--brand-ink)}
-@media (min-width:340px){
-  .toprow.two{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:10px}
-  .toprow.two .sum{padding:14px;gap:10px}
-  .toprow.two .sum .row{flex-direction:column;align-items:flex-start;gap:2px}
-  .toprow.two .sum .big{font-size:19px;white-space:nowrap}
-  .toprow.two .sum .small{font-size:14px;white-space:nowrap}
-  .toprow.two .rank{padding:10px;gap:6px}
-  .toprow.two .rank ol{grid-template-columns:1fr;gap:5px}
-  .toprow.two .rank li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k n" "k v";column-gap:6px;row-gap:0;align-items:center;text-align:left;padding:4px 6px;font-size:14px}
-  .toprow.two .rank li .rk{grid-area:k;min-width:0;height:24px;padding:0 6px;font-size:11.5px}
-  .toprow.two .rank li .rn{grid-area:n}
-  .toprow.two .rank li .rv{grid-area:v;font-size:11.5px}
-}
 .rank li.r1 .rk{background:var(--gold);color:#241a00}
 .pdesc{margin:-4px 0 0;color:var(--muted);font-size:13.5px}
 .pnote{margin:-8px 0 0;color:var(--muted);font-size:12.5px;word-break:keep-all}
@@ -315,24 +301,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-
         row.append(el('span','lab', M.perf[i2]), el('span','small', won(r.p[i2])));
         sum.appendChild(row);
       }
-      var toprow = el('div','toprow');
-      toprow.appendChild(sum);
-      app.appendChild(toprow);
-
-      if (r.t && r.t.length){
-        var rk = el('section','card rank');
-        var rh = el('div','rh');
-        rh.append(el('h2',null, active + (M.final ? ' 최종 순위' : ' 현재 순위')));
-        var ol = el('ol');
-        r.t.forEach(function(x){
-          var li = el('li','r' + x[0]);
-          li.append(el('span','rk', x[0] === 1 ? 'CHAMP' : x[0] + '등'), el('span','rn', x[1]), el('span','rv', won(x[2])));
-          ol.appendChild(li);
-        });
-        rk.append(rh, ol);
-        toprow.classList.add('two');
-        toprow.appendChild(rk);
-      }
+      app.appendChild(sum);
 
       M.inc.forEach(function(name, i){
         var c = el('section','card');
@@ -347,6 +316,20 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-
         c.append(h, b);
         app.appendChild(c);
       });
+
+      if (r.t && r.t.length){
+        var rk = el('section','card rank');
+        var rh = el('div','rh');
+        rh.append(el('h2',null, active + (M.final ? ' 최종 순위' : ' 현재 순위')));
+        var ol = el('ol');
+        r.t.forEach(function(x){
+          var li = el('li','r' + x[0]);
+          li.append(el('span','rk', x[0] === 1 ? 'CHAMP' : x[0] + '등'), el('span','rn', x[1]), el('span','rv', won(x[2])));
+          ol.appendChild(li);
+        });
+        rk.append(rh, ol);
+        app.appendChild(rk);
+      }
 
       if (D.promo && D.promo.months.indexOf(active) >= 0) app.appendChild(promoCard(D.promo, M, r));
 
