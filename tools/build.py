@@ -108,7 +108,7 @@ def make_month(xlsx, basis, salt):
         rank = 1 + sum(1 for w, _ in ordered if w > v)
         if rank > 3:
             break
-        top.append([rank, nm])
+        top.append([rank, nm, v])
 
     rec, seen = {}, set()
     for r in data:

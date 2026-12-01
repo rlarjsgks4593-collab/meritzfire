@@ -102,7 +102,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-
 .rank{padding:14px 16px;gap:10px}
 .rank ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rank li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:var(--bg);font-size:16px;font-weight:700;text-align:center;min-width:0}
-.rank li span:last-child{max-width:100%;overflow-wrap:anywhere;word-break:keep-all;line-height:1.25}
+.rank li .rn{max-width:100%;overflow-wrap:anywhere;word-break:keep-all;line-height:1.25}
+.rank li .rv{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rank li .rk{min-width:56px;height:26px;padding:0 8px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--brand-ink)}
 .rank li.r1 .rk{background:var(--gold);color:#241a00}
 .pdesc{margin:-4px 0 0;color:var(--muted);font-size:13.5px}
@@ -310,7 +311,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-
         var ol = el('ol');
         r.t.forEach(function(x){
           var li = el('li','r' + x[0]);
-          li.append(el('span','rk', x[0] === 1 ? 'CHAMP' : x[0] + '등'), el('span',null, x[1]));
+          li.append(el('span','rk', x[0] === 1 ? 'CHAMP' : x[0] + '등'), el('span','rn', x[1]), el('span','rv', won(x[2])));
           ol.appendChild(li);
         });
         rk.append(rh, ol);
