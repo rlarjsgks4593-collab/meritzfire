@@ -92,6 +92,24 @@ def make_month(xlsx, basis, salt):
                 return f'{header[pi]} × {ratios[0] * 100:g}%'
         return None
 
+    # 당월(마지막 실적 컬럼) 상위 3위 — 동점은 같은 순위, 실적 0원은 제외. 이름은 각 설계사 암호문 안에만 넣는다.
+    best, seen_r = {}, set()
+    for r in data:
+        c = norm_code(r[c_code])
+        if c in seen_r:
+            continue
+        seen_r.add(c)
+        v = num(r[perf_idx[-1]])
+        if v > 0:
+            best[c] = (v, str(r[c_name]).strip())
+    top = []
+    ordered = sorted(best.values(), key=lambda x: -x[0])  # 동점이면 같은 순위, 다음 순위는 밀린다 (1,1,3)
+    for i, (v, nm) in enumerate(ordered):
+        rank = 1 + sum(1 for w, _ in ordered if w > v)
+        if rank > 3:
+            break
+        top.append([rank, nm])
+
     rec, seen = {}, set()
     for r in data:
         code = norm_code(r[c_code])
@@ -101,7 +119,7 @@ def make_month(xlsx, basis, salt):
         seen.add(code)
         d = derive(code, salt)
         payload = {'n': str(r[c_name]).strip(), 'b': str(r[c_br]).strip(), 'm': str(r[c_mgr]).strip(),
-                   'p': [num(r[i]) for i in perf_idx], 'i': [num(r[i]) for i in inc_idx]}
+                   'p': [num(r[i]) for i in perf_idx], 'i': [num(r[i]) for i in inc_idx], 't': top}
         iv = os.urandom(12)
         ct = AESGCM(d[16:]).encrypt(iv, json.dumps(payload, ensure_ascii=False).encode(), None)
         rec[d[:16].hex()] = base64.b64encode(iv + ct).decode()
